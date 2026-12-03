@@ -1,6 +1,6 @@
 # 将棋クエスト対局記録 — qwalks
 
-最終更新: 2026-12-02T16:24:54+09:00　/　総対局数: **194**　/　悪手検出済み: **187**
+最終更新: 2026-12-03T21:10:09+09:00　/　総対局数: **202**　/　悪手検出済み: **187**
 
 > 対局は GitHub Actions が毎日自動収集し、悪手検出（将棋AIによる解析）はローカルで手動実行しています。生データ: [`data/games_summary.csv`](data/games_summary.csv)　AI 相談用: [`AI_CONTEXT.md`](docs/ai/AI_CONTEXT.md)　悪手検出の説明: [`docs/mistake_analysis.md`](docs/mistake_analysis.md)
 
@@ -11,7 +11,7 @@
 | 持ち時間 | 対局数 | 勝 | 負 | 分 | 勝率 | 最新レート | 平均手数 |
 |---|--:|--:|--:|--:|--:|--:|--:|
 | 10分 | 2 | 2 | 0 | 0 | 100.0% | 1843 | 66.5 |
-| 5分 | 192 | 102 | 90 | 0 | 53.1% | 1731 | 83.5 |
+| 5分 | 200 | 108 | 92 | 0 | 54.0% | 1756 | 83.1 |
 | 2分 | 0 | 0 | 0 | 0 | - | - | - |
 
 勝率は引き分けを除いた `勝 / (勝 + 負)`。
@@ -20,6 +20,13 @@
 
 | 日時 | 持ち時間 | 手番 | 相手 | 結果 | 手数 | 終局理由 | 自レート | 棋譜 | 悪手検出 |
 |---|---|---|---|:-:|--:|---|--:|---|---|
+| 2026-12-03 12:55 | 5分 | ☗先 | 相手(1806) | ● 負 | 116 | 時間切れ | 1756 | [CSA](data/csa/shogi5/nf5f79su7ocs.csa) | - |
+| 2026-12-03 12:44 | 5分 | ☖後 | 相手(1607) | ○ 勝 | 44 | 投了 | 1752 | [CSA](data/csa/shogi5/wh77plenr5i1.csa) | - |
+| 2026-12-03 12:38 | 5分 | ☗先 | 相手(1788) | ○ 勝 | 103 | 投了 | 1745 | [CSA](data/csa/shogi5/lns6bcnvrfir.csa) | - |
+| 2026-12-03 06:03 | 5分 | ☗先 | 相手(1628) | ○ 勝 | 109 | 投了 | 1744 | [CSA](data/csa/shogi5/bvyftpw8p8dc.csa) | - |
+| 2026-12-03 05:56 | 5分 | ☖後 | 相手(1807) | ○ 勝 | 78 | 投了 | 1737 | [CSA](data/csa/shogi5/byyekfx4qo8p.csa) | - |
+| 2026-12-02 18:55 | 5分 | ☗先 | 相手(1715) | ○ 勝 | 79 | 投了 | 1731 | [CSA](data/csa/shogi5/uq1y7f0lty5z.csa) | - |
+| 2026-12-02 18:48 | 5分 | ☖後 | 相手(1870) | ● 負 | 19 | 投了 | 1734 | [CSA](data/csa/shogi5/hwoa1n2j1wut.csa) | - |
 | 2026-12-02 04:15 | 5分 | ☖後 | 相手(1599) | ○ 勝 | 84 | 投了 | 1731 | [CSA](data/csa/shogi5/onr9t09fidhe.csa) | - |
 | 2026-12-02 03:13 | 5分 | ☗先 | 相手(1830) | ● 負 | 118 | 投了 | 1735 | [CSA](data/csa/shogi5/0cuzi6l2zlj4.csa) | - |
 | 2026-12-02 01:32 | 5分 | ☖後 | 相手(1316) | ○ 勝 | 54 | 投了 | 1734 | [CSA](data/csa/shogi5/qpzp89rnj5rt.csa) | - |
@@ -27,19 +34,12 @@
 | 2026-12-01 13:05 | 5分 | ☗先 | 相手(1851) | ● 負 | 0 | 投了 | 1741 | [CSA](data/csa/shogi5/1d1mry77snj2.csa) | - |
 | 2026-12-01 12:57 | 5分 | ☖後 | 相手(1811) | ○ 勝 | 90 | 詰み | 1734 | [CSA](data/csa/shogi5/ke5h1x1jij6l.csa) | - |
 | 2026-12-01 12:45 | 5分 | ☗先 | 相手(1753) | ○ 勝 | 101 | 詰み | 1728 | [CSA](data/csa/shogi5/5l188nj65e1p.csa) | - |
+| 2026-12-01 12:38 | 5分 | ☗先 | 相手(1676) | ○ 勝 | 51 | 詰み | 1723 | [CSA](data/csa/shogi5/fcbp8l5zp0t6.csa) | - |
 | 2026-12-01 05:17 | 5分 | ☖後 | 相手(1693) | ○ 勝 | 140 | 詰み | 1721 | [CSA](data/csa/shogi5/mo7anomt1r08.csa) | [水匠5](data/analysis/reports/mo7anomt1r08.md) 逃3 大1 悪2 疑2 |
 | 2026-12-01 05:05 | 5分 | ☗先 | 相手(1577) | ○ 勝 | 79 | 詰み | 1718 | [CSA](data/csa/shogi5/y2mvi77p1q9t.csa) | [水匠5](data/analysis/reports/y2mvi77p1q9t.md) 逃2 大1 悪0 疑3 |
 | 2026-12-01 03:30 | 5分 | ☖後 | 相手(1547) | ○ 勝 | 102 | 投了 | 1717 | [CSA](data/csa/shogi5/p0r30huiwmh0.csa) | [水匠5](data/analysis/reports/p0r30huiwmh0.md) 逃4 大0 悪0 疑0 |
 | 2026-12-01 03:21 | 5分 | ☗先 | 相手(1558) | ● 負 | 68 | 投了 | 1726 | [CSA](data/csa/shogi5/cyk78jpbpzka.csa) | [水匠5](data/analysis/reports/cyk78jpbpzka.md) 逃0 大1 悪2 疑2 |
 | 2026-11-30 12:13 | 5分 | ☖後 | 相手(1842) | ○ 勝 | 74 | 投了 | 1718 | [CSA](data/csa/shogi5/k0bj5jtjpe7d.csa) | [水匠5](data/analysis/reports/k0bj5jtjpe7d.md) 逃0 大3 悪3 疑4 |
-| 2026-11-29 22:27 | 5分 | ☗先 | 相手(1578) | ○ 勝 | 81 | 投了 | 1714 | [CSA](data/csa/shogi5/5f4u4b60x8zd.csa) | [水匠5](data/analysis/reports/5f4u4b60x8zd.md) 逃0 大0 悪1 疑2 |
-| 2026-11-29 22:20 | 5分 | ☗先 | 相手(1604) | ○ 勝 | 79 | 時間切れ | 1710 | [CSA](data/csa/shogi5/smke8idz9ytp.csa) | [水匠5](data/analysis/reports/smke8idz9ytp.md) 逃0 大2 悪2 疑3 |
-| 2026-11-29 18:56 | 5分 | ☖後 | 相手(1673) | ● 負 | 119 | 詰み | 1717 | [CSA](data/csa/shogi5/qp25lc5ck13e.csa) | [水匠5](data/analysis/reports/qp25lc5ck13e.md) 逃0 大2 悪2 疑5 |
-| 2026-11-29 13:54 | 5分 | ☗先 | 相手(1601) | ○ 勝 | 91 | 詰み | 1712 | [CSA](data/csa/shogi5/ntfgf20n76q5.csa) | [水匠5](data/analysis/reports/ntfgf20n76q5.md) 逃0 大0 悪3 疑1 |
-| 2026-11-29 13:27 | 5分 | ☖後 | 相手(1558) | ○ 勝 | 96 | 詰み | 1709 | [CSA](data/csa/shogi5/63dntodfpkby.csa) | [水匠5](data/analysis/reports/63dntodfpkby.md) 逃0 大3 悪4 疑3 |
-| 2026-11-29 13:16 | 5分 | ☖後 | 相手(1757) | ○ 勝 | 66 | 詰み | 1702 | [CSA](data/csa/shogi5/8pa1lmk9ful0.csa) | [水匠5](data/analysis/reports/8pa1lmk9ful0.md) 逃0 大1 悪1 疑1 |
-| 2026-11-29 12:01 | 5分 | ☗先 | 相手(1536) | ○ 勝 | 113 | 詰み | 1701 | [CSA](data/csa/shogi5/t3j26s3hfx24.csa) | [水匠5](data/analysis/reports/t3j26s3hfx24.md) 逃0 大3 悪5 疑4 |
-| 2026-11-29 09:27 | 5分 | ☗先 | 相手(1650) | ● 負 | 98 | 投了 | 1708 | [CSA](data/csa/shogi5/96sbhk64ho01.csa) | [水匠5](data/analysis/reports/96sbhk64ho01.md) 逃0 大2 悪4 疑7 |
 
 悪手検出の列: 評価関数名（レポートへのリンク）と、逃=詰み逃し・大=大悪手・悪=悪手・疑=疑問手 の件数。
 
