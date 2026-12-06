@@ -1,0 +1,28 @@
+'Shogi Quest
+N+相手(1508)
+N-qwalks(1712)
+P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
+P2 * -HI *  *  *  *  * -KA * 
+P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
+P4 *  *  *  *  *  *  *  *  * 
+P5 *  *  *  *  *  *  *  *  * 
+P6 *  *  *  *  *  *  *  *  * 
+P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
+P8 * +KA *  *  *  *  * +HI * 
+P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
++
++2878HI
+-3334FU
++5948OU
+-8384FU
++4838OU
+-8485FU
++7776FU
+-7162GI
++7675FU
+-5142OU
++7574FU
+-7374FU
++8822UM
+-3122GI
++0055KA
