@@ -1,6 +1,6 @@
 {
   "player_name": "qwalks",
-  "api_base": "https://c-loft.com/shogi/quest",
+  "api_base": "https://c-loft.com/quest",
   "time_modes": {
     "shogi10": "shogi10",
     "shogi5": "shogi",

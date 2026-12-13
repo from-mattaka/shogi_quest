@@ -1,12 +1,16 @@
-"""将棋クエスト履歴検索β（https://c-loft.com/shogi/quest/）からの履歴・CSA 取得。
+"""クエストシリーズ履歴検索（https://c-loft.com/quest/）からの履歴・CSA 取得。
 
-画面の <table> は JavaScript が描画しており静的 HTML には中身が無いため、
+画面は JavaScript が描画しており静的 HTML には中身が無いため、
 画面が内部で呼んでいる JSON API を直接利用する。
 
+2026-12 に旧サイト（https://c-loft.com/shogi/quest/）の API は 410 Gone で閉鎖され、
+新サイトへ移転した。あわせて棋譜のダウンロードには、履歴 API が返す署名付きの
+`dl` トークン（"{id}.{期限}.{署名}"）が必要になった（id だけでは空の応答が返る）。
+
   履歴: GET {api_base}/history/?userId={user}&gtype={gtype}
-        → {"userId", "gtype", "games": [{id, created, players[2], finalStatus, length, handicap?}, ...]}
+        → {"userId", "gtype", "games": [{id, created, players[2], finalStatus, length, handicap?, dl?}, ...]}
            players[0] が先手、players[1] が後手。最新 30 局のみ返る。
-  棋譜: GET {api_base}/history/download/?id={game_id}   → CSA テキスト（UTF-8）
+  棋譜: GET {api_base}/history/download/?id={dl}   → CSA テキスト（UTF-8）
 """
 from __future__ import annotations
 
@@ -37,6 +41,8 @@ def build_headers(interval: float) -> dict[str, str]:
 NAME_RATING_RE = re.compile(r"^\s*(.*?)\s*[\(（]\s*(\d+)\s*[\)）]\s*$")
 CSA_MOVE_RE = re.compile(r"^[+-]\d{4}[A-Z]{2}")
 GAME_ID_RE = re.compile(r"^[0-9A-Za-z_-]{4,64}$")
+# 棋譜ダウンロード用の署名付きトークン（例 'iaiqer32qxeg.1797739857.UsQQ...'）
+DL_TOKEN_RE = re.compile(r"^[0-9A-Za-z_.-]{4,256}$")
 
 HANDICAP_LABELS = {
     None: "平手", "": "平手",
@@ -69,6 +75,7 @@ class GameEntry:
     final_status: str       # 例 'LOSE:RESIGN'
     length: int             # API の手数（投了等の終局アクションを 1 手として含む）
     end_reason: str
+    dl: str = ""            # 棋譜ダウンロード用トークン（無ければ game_id を使う）
 
     def winner(self) -> str | None:
         """'SENTE' / 'GOTE' / 'DRAW' / None。
@@ -148,6 +155,9 @@ class QuestFetcher:
         except ValueError as e:
             raise RuntimeError(f"履歴 API が JSON 以外を返しました: {resp.text[:200]!r}") from e
 
+        if data.get("limited"):
+            log.warning("[%s] 取得元が混雑中（limited）。最新の対局が含まれていない可能性があります（次回実行で再取得）", time_mode)
+
         games = []
         for g in data.get("games") or []:
             try:
@@ -165,6 +175,9 @@ class QuestFetcher:
             raise ValueError(f"想定外の game_id: {gid!r}")
         p = [Player(str(x.get("id", "")), str(x.get("name", "")), x.get("oldR")) for x in g["players"][:2]]
         status = str(g.get("finalStatus") or "")
+        dl = str(g.get("dl") or "")
+        if dl and not DL_TOKEN_RE.match(dl):
+            raise ValueError(f"想定外の dl トークン: {dl!r}")
         return GameEntry(
             game_id=gid,
             time_mode=time_mode,
@@ -175,13 +188,14 @@ class QuestFetcher:
             final_status=status,
             length=int(g.get("length") or 0),
             end_reason=end_reason_from_status(status),
+            dl=dl,
         )
 
     # ------------------------------------------------------------ CSA
     def download_csa(self, game: GameEntry) -> str:
         """CSA を取得。まだ生成されていない（空・不正）場合は retry_wait_sec 待って 1 回だけ再取得。"""
         for attempt in (1, 2):
-            text = self._get_csa(game.game_id)
+            text = self._get_csa(game.dl or game.game_id)
             if self._looks_complete(text, game):
                 return text
             if attempt == 1:
@@ -189,8 +203,8 @@ class QuestFetcher:
                 time.sleep(self.retry_wait)
         raise ValueError("CSA が取得できませんでした（未生成の可能性）")
 
-    def _get_csa(self, game_id: str) -> str:
-        resp = self._get(f"{self.api_base}/history/download/", params={"id": game_id})
+    def _get_csa(self, key: str) -> str:
+        resp = self._get(f"{self.api_base}/history/download/", params={"id": key})
         raw = resp.content
         for enc in ("utf-8-sig", "cp932"):
             try:
