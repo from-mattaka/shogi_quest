@@ -3,8 +3,8 @@
 このファイルは生成 AI に対局傾向の分析を相談する際のインプット用です。リポジトリ構造・データ定義・現在の統計・実データのサンプルをまとめています。
 
 - 対象プレイヤー: `qwalks`
-- データ更新日時: 2026-12-23T02:19:16+09:00
-- 総対局数: 311（うち悪手検出済み 187）
+- データ更新日時: 2026-12-24T01:56:42+09:00
+- 総対局数: 314（うち悪手検出済み 187）
 
 ## 1. ファイル配置
 
@@ -66,22 +66,22 @@
 | time_mode | 局数 | 勝 | 負 | 分 | 勝率 | 平均手数 | 自レート範囲 | 最新レート | 期間 |
 |---|--:|--:|--:|--:|--:|--:|---|--:|---|
 | shogi10 | 2 | 2 | 0 | 0 | 100.0% | 66.5 | 1836〜1843 | 1843 | 2026-09-12 〜 2026-09-12 |
-| shogi5 | 309 | 169 | 140 | 0 | 54.7% | 81.7 | 1640〜1788 | 1772 | 2026-10-27 〜 2026-12-22 |
+| shogi5 | 312 | 170 | 142 | 0 | 54.5% | 82.0 | 1640〜1788 | 1775 | 2026-10-27 〜 2026-12-23 |
 
 ### ② time_mode × end_reason 別の勝敗件数
 
 | time_mode | end_reason | 勝 | 負 | 分 | 計 |
 |---|---|--:|--:|--:|--:|
 | shogi10 | 投了 | 2 | 0 | 0 | 2 |
-| shogi5 | 投了 | 89 | 58 | 0 | 147 |
-| shogi5 | 詰み | 57 | 27 | 0 | 84 |
-| shogi5 | 時間切れ | 17 | 53 | 0 | 70 |
+| shogi5 | 投了 | 89 | 59 | 0 | 148 |
+| shogi5 | 詰み | 58 | 27 | 0 | 85 |
+| shogi5 | 時間切れ | 17 | 54 | 0 | 71 |
 | shogi5 | 切断 | 6 | 2 | 0 | 8 |
 
 ### ③ ユニーク値一覧
 
-- `handicap`: `平手` (311)
-- `end_reason`: `投了` (149), `詰み` (84), `時間切れ` (70), `切断` (8)
+- `handicap`: `平手` (314)
+- `end_reason`: `投了` (150), `詰み` (85), `時間切れ` (71), `切断` (8)
 
 ## 4. 最新3件のデータサンプル
 
@@ -89,27 +89,27 @@
 
 ```csv
 game_id,time_mode,played_at,handicap,sente_name,sente_rating,gote_name,gote_rating,my_turn,my_rating,opponent_name,opponent_rating,result,moves_count,end_reason,csa_rel_path,csa_hash,fetched_at
-cq00bhhb70rf,shogi5,2026-12-22 07:33:27,平手,相手,1507,qwalks,1772,GOTE,1772,相手,1507,WIN,66,詰み,data/csa/shogi5/cq00bhhb70rf.csa,2baea13ae8915e8cce7418bdf610930ec23253a2d9bd8aaf4399fbb166445b6f,2026-12-23T02:19:16+09:00
-3yuqfixk13jl,shogi5,2026-12-22 07:27:03,平手,qwalks,1779,相手,1677,SENTE,1779,相手,1677,LOSS,6,投了,data/csa/shogi5/3yuqfixk13jl.csa,545f485f82513367ec98faec00a76c37ac3b1430a903852235adf11169cb1c69,2026-12-23T02:19:14+09:00
-cyj91pjqmgn6,shogi5,2026-12-22 07:23:36,平手,qwalks,1784,相手,1832,SENTE,1784,相手,1832,LOSS,112,詰み,data/csa/shogi5/cyj91pjqmgn6.csa,fdfcddb52656c8149f006571dd4933a2807ed249d9aacbacb217e0991684f474,2026-12-23T02:19:12+09:00
+mnfi0hhe26vi,shogi5,2026-12-23 08:42:37,平手,qwalks,1775,相手,1761,SENTE,1775,相手,1761,LOSS,120,投了,data/csa/shogi5/mnfi0hhe26vi.csa,5785f17d70216dcf2effe0a4d04d3818bc2a1ae4aa276f29160a259644597746,2026-12-24T01:56:42+09:00
+78rt3uu3xjs0,shogi5,2026-12-23 08:27:39,平手,相手,1809,qwalks,1781,GOTE,1781,相手,1809,LOSS,111,時間切れ,data/csa/shogi5/78rt3uu3xjs0.csa,7e62cf0050fd8ed9a1d44a28178796d1ba72d296fe46014703e3ae88566b87e0,2026-12-24T01:56:40+09:00
+1arkotvaw1l4,shogi5,2026-12-23 08:17:10,平手,qwalks,1774,相手,1788,SENTE,1774,相手,1788,WIN,103,詰み,data/csa/shogi5/1arkotvaw1l4.csa,1aecdc1a999a03cb22f735f617b42cfbc2e7fa3c0b632b63137f24e414478bb5,2026-12-24T01:56:38+09:00
 ```
 
 ### 表
 
 | game_id | time_mode | played_at | handicap | sente_name | sente_rating | gote_name | gote_rating | my_turn | my_rating | opponent_name | opponent_rating | result | moves_count | end_reason | csa_rel_path | csa_hash | fetched_at |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| cq00bhhb70rf | shogi5 | 2026-12-22 07:33:27 | 平手 | 相手 | 1507 | qwalks | 1772 | GOTE | 1772 | 相手 | 1507 | WIN | 66 | 詰み | data/csa/shogi5/cq00bhhb70rf.csa | 2baea13ae8915e8cce7418bdf610930ec23253a2d9bd8aaf4399fbb166445b6f | 2026-12-23T02:19:16+09:00 |
-| 3yuqfixk13jl | shogi5 | 2026-12-22 07:27:03 | 平手 | qwalks | 1779 | 相手 | 1677 | SENTE | 1779 | 相手 | 1677 | LOSS | 6 | 投了 | data/csa/shogi5/3yuqfixk13jl.csa | 545f485f82513367ec98faec00a76c37ac3b1430a903852235adf11169cb1c69 | 2026-12-23T02:19:14+09:00 |
-| cyj91pjqmgn6 | shogi5 | 2026-12-22 07:23:36 | 平手 | qwalks | 1784 | 相手 | 1832 | SENTE | 1784 | 相手 | 1832 | LOSS | 112 | 詰み | data/csa/shogi5/cyj91pjqmgn6.csa | fdfcddb52656c8149f006571dd4933a2807ed249d9aacbacb217e0991684f474 | 2026-12-23T02:19:12+09:00 |
+| mnfi0hhe26vi | shogi5 | 2026-12-23 08:42:37 | 平手 | qwalks | 1775 | 相手 | 1761 | SENTE | 1775 | 相手 | 1761 | LOSS | 120 | 投了 | data/csa/shogi5/mnfi0hhe26vi.csa | 5785f17d70216dcf2effe0a4d04d3818bc2a1ae4aa276f29160a259644597746 | 2026-12-24T01:56:42+09:00 |
+| 78rt3uu3xjs0 | shogi5 | 2026-12-23 08:27:39 | 平手 | 相手 | 1809 | qwalks | 1781 | GOTE | 1781 | 相手 | 1809 | LOSS | 111 | 時間切れ | data/csa/shogi5/78rt3uu3xjs0.csa | 7e62cf0050fd8ed9a1d44a28178796d1ba72d296fe46014703e3ae88566b87e0 | 2026-12-24T01:56:40+09:00 |
+| 1arkotvaw1l4 | shogi5 | 2026-12-23 08:17:10 | 平手 | qwalks | 1774 | 相手 | 1788 | SENTE | 1774 | 相手 | 1788 | WIN | 103 | 詰み | data/csa/shogi5/1arkotvaw1l4.csa | 1aecdc1a999a03cb22f735f617b42cfbc2e7fa3c0b632b63137f24e414478bb5 | 2026-12-24T01:56:38+09:00 |
 
 ## 5. 最新 CSA 棋譜（1局分・全文）
 
-`data/csa/shogi5/cq00bhhb70rf.csa`（2026-12-22 07:33:27 / shogi5 / 自分=GOTE / WIN）
+`data/csa/shogi5/mnfi0hhe26vi.csa`（2026-12-23 08:42:37 / shogi5 / 自分=SENTE / LOSS）
 
 ```csa
 'Shogi Quest
-N+相手(1507)
-N-qwalks(1772)
+N+qwalks(1775)
+N-相手(1761)
 P1-KY-KE-GI-KI-OU-KI-GI-KE-KY
 P2 * -HI *  *  *  *  * -KA * 
 P3-FU-FU-FU-FU-FU-FU-FU-FU-FU
@@ -120,72 +120,126 @@ P7+FU+FU+FU+FU+FU+FU+FU+FU+FU
 P8 * +KA *  *  *  *  * +HI * 
 P9+KY+KE+GI+KI+OU+KI+GI+KE+KY
 +
-+2726FU
++7776FU
 -8384FU
-+2625FU
++2726FU
 -8485FU
-+6978KI
++8877KA
 -4132KI
++2625FU
+-3334FU
++7968GI
+-2277UM
++6877GI
+-3122GI
++6978KI
+-2233GI
++3948GI
+-5142OU
++5968OU
+-1314FU
++4746FU
+-7162GI
++4847GI
+-7374FU
++1716FU
+-6273GI
++4756GI
+-7364GI
++6766FU
+-7475FU
++5667GI
+-7576FU
++6776GI
+-0075FU
++7667GI
+-9394FU
++4958KI
+-6473GI
++6879OU
+-6172KI
++6756GI
+-7384GI
++3736FU
+-8495GI
++3635FU
+-3435FU
++0034FU
+-3322GI
 +2524FU
 -2324FU
 +2824HI
--1314FU
-+5958OU
 -0023FU
-+2428HI
--5152OU
-+3938GI
--7172GI
-+3827GI
--3334FU
-+2726GI
++2425HI
 -8586FU
 +8786FU
+-9586GI
++7786GI
 -8286HI
 +0087FU
--8684HI
-+2625GI
--2255KA
-+7776FU
--5588UM
-+7988GI
+-8682HI
++2535HI
+-0044KA
++3525HI
+-4466KA
++0077FU
+-7576FU
++5867KI
+-7677TO
++8977KE
+-6684KA
++0073FU
+-8473KA
++7765KE
+-7346KA
++0073FU
+-8173KE
++6573NK
+-4673KA
++0037KA
+-7337UM
++2937KE
+-0058KA
++2575HI
+-0074FU
++7574HI
+-0073FU
++7475HI
+-0064GI
++7535HI
+-0075KE
++0076GI
+-7567NK
++5667GI
+-5847UM
++0065FU
+-4746UM
++3525HI
+-6455GI
++3745KE
+-5544GI
++0054KE
+-5354FU
++0053KA
+-4453GI
++4553NK
+-4253OU
++0045KE
+-5362OU
++0053GI
+-6271OU
++3433TO
 -2133KE
-+0066KA
--8474HI
-+0024FU
--3325KE
-+2423TO
--3223KI
-+6611UM
--7476HI
-+8877GI
--0027FU
-+2827HI
--0026FU
-+2728HI
--7675HI
-+2826HI
--0024FU
-+1112UM
--2333KI
-+0023FU
--3332KI
-+0033KY
--3233KI
-+2322TO
--0054KY
-+4939KI
--0035KA
-+2646HI
--3546KA
-+4746FU
--5457NY
-+5857OU
--0059HI
-+5748OU
--7555HI
-+2231TO
--5558RY
++4533NK
+-2233GI
++6564FU
+-4657UM
++7988OU
+-6364FU
++5364GI
+-0063FU
++2585HI
+-0084FU
 ```
 
 ## 6. 悪手検出データ（analyze_mistakes.py: 将棋AIによる悪手・疑問手の抽出）
